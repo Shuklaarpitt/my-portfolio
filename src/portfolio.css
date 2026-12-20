@@ -1,0 +1,484 @@
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.dg{--r:26px;--pad:9px;--rin:calc(var(--r) - var(--pad));
+/* Two-layer, top-to-bottom shadow tinted with the theme's dark shade (not generic black):
+   a tight contact layer + a soft ambient layer, both only offset downward. */
+--cardshadow:0 1.5px 2px rgba(var(--shadowc),.14),0 10px 28px rgba(var(--shadowc),.12);
+--cardshadow-hi:0 2px 3px rgba(var(--shadowc),.15),0 18px 40px rgba(var(--shadowc),.15);
+/* Single soft theme-tinted ambient layer for the liquid-glass buttons (their inset
+   specular highlights stay; only the outer drop shadow is swapped off generic black). */
+--glassshadow:0 8px 22px rgba(var(--shadowc),.16);
+--glassshadow-hi:0 11px 28px rgba(var(--shadowc),.2);
+/* Layered accent glow for the ACTIVE nav link (same idea as the layered shadow):
+   a tight near-text core keeps the letters crisp, then a geometric falloff
+   (blur ~x2.0, alpha ~x0.62 per step: 2→6→13→26px, .58→.36→.22→.13) blooms out —
+   so the text never washes into one flat halo. Uses the theme accent as RGB. */
+--navglow:0 0 2px rgba(var(--accentrgb),.58),0 0 6px rgba(var(--accentrgb),.36),0 0 13px rgba(var(--accentrgb),.22),0 0 26px rgba(var(--accentrgb),.13);
+--navglow-star:0 0 2px rgba(var(--accentrgb),.6),0 0 6px rgba(var(--accentrgb),.3);
+background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;width:100%;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* ---- 4 switchable theme palettes ---- */
+.t-cyprus{--bg:#004643;--shadowc:1,24,22;--panel:#063F3C;--panel2:#053734;--ink:#F1F6F1;--muted:#AFCCC6;--line:rgba(255,255,255,.09);--brand:#1B6E5C;--teal:#15A393;--mint:#67C9B5;--accent:#D1E34A;--blue:#4FB3D4;--btn:#F4EDE0;--btnink:#0A2A22;--btnshadow:0 8px 22px rgba(var(--shadowc),.16);--chipbg:#0A2A22;--chiparrow:#D1E34A;--navbg:rgba(0,70,67,.72);--accentrgb:209,227,74;--smokeA:radial-gradient(40% 44% at 50% 50%,rgba(209,227,74,.22),transparent 70%),radial-gradient(30% 34% at 40% 60%,rgba(103,201,181,.20),transparent 66%),radial-gradient(32% 30% at 62% 42%,rgba(21,163,147,.18),transparent 64%);--smokeB:radial-gradient(44% 46% at 52% 46%,rgba(209,227,74,.15),transparent 68%),radial-gradient(38% 40% at 44% 58%,rgba(103,201,181,.15),transparent 66%);--cardglow:radial-gradient(circle,rgba(103,201,181,.95),transparent 62%);--contactglow:radial-gradient(circle at 60% 50%,rgba(209,227,74,.40),transparent 60%),radial-gradient(circle at 35% 55%,rgba(21,163,147,.5),transparent 62%)}
+.t-carbon{--bg:#042F32;--shadowc:1,18,20;--panel:#063A3D;--panel2:#053134;--ink:#F1F6F1;--muted:#AECECB;--line:rgba(255,255,255,.09);--brand:#1B6E5C;--teal:#15A393;--mint:#67C9B5;--accent:#D1E34A;--blue:#4FB3D4;--btn:#F4EDE0;--btnink:#0A2A22;--btnshadow:0 8px 22px rgba(var(--shadowc),.16);--chipbg:#042F32;--chiparrow:#D1E34A;--navbg:rgba(4,47,50,.74);--accentrgb:209,227,74;--smokeA:radial-gradient(40% 44% at 50% 50%,rgba(209,227,74,.22),transparent 70%),radial-gradient(30% 34% at 40% 60%,rgba(103,201,181,.20),transparent 66%),radial-gradient(32% 30% at 62% 42%,rgba(21,163,147,.18),transparent 64%);--smokeB:radial-gradient(44% 46% at 52% 46%,rgba(209,227,74,.15),transparent 68%),radial-gradient(38% 40% at 44% 58%,rgba(103,201,181,.15),transparent 66%);--cardglow:radial-gradient(circle,rgba(103,201,181,.95),transparent 62%);--contactglow:radial-gradient(circle at 60% 50%,rgba(209,227,74,.40),transparent 60%),radial-gradient(circle at 35% 55%,rgba(21,163,147,.5),transparent 62%)}
+.t-ocean{--bg:#0B4A6F;--shadowc:3,22,36;--panel:#10567E;--panel2:#0C486B;--ink:#EEF5FB;--muted:#A9C6DA;--line:rgba(255,255,255,.10);--brand:#3A52B4;--teal:#4F7BD4;--mint:#5FD3BC;--accent:#5FD3BC;--blue:#4F7BD4;--btn:#F5B69E;--btnink:#2a0a06;--btnshadow:0 8px 22px rgba(var(--shadowc),.16);--chipbg:#0B4A6F;--chiparrow:#F5B69E;--navbg:rgba(11,74,111,.72);--accentrgb:95,211,188;--smokeA:radial-gradient(40% 44% at 50% 50%,rgba(95,211,188,.32),transparent 70%),radial-gradient(30% 34% at 40% 60%,rgba(245,182,158,.27),transparent 66%),radial-gradient(32% 30% at 62% 42%,rgba(79,123,212,.28),transparent 64%);--smokeB:radial-gradient(44% 46% at 52% 46%,rgba(95,211,188,.24),transparent 68%),radial-gradient(38% 40% at 44% 58%,rgba(245,182,158,.20),transparent 66%);--cardglow:radial-gradient(circle,rgba(95,211,188,.90),transparent 62%);--contactglow:radial-gradient(circle at 60% 50%,rgba(245,182,158,.48),transparent 60%),radial-gradient(circle at 35% 55%,rgba(79,123,212,.5),transparent 62%)}
+.t-navy{--bg:#0D1A33;--shadowc:2,8,20;--panel:#17264A;--panel2:#121F3E;--ink:#EDF1FB;--muted:#A3AFCB;--line:rgba(255,255,255,.10);--brand:#3A52B4;--teal:#4F7BD4;--mint:#5FD3BC;--accent:#5FD3BC;--blue:#4F7BD4;--btn:#FF6B5B;--btnink:#2a0a06;--btnshadow:0 8px 22px rgba(var(--shadowc),.16);--chipbg:#0D1A33;--chiparrow:#FF6B5B;--navbg:rgba(13,26,51,.78);--accentrgb:95,211,188;--smokeA:radial-gradient(40% 44% at 50% 50%,rgba(95,211,188,.30),transparent 70%),radial-gradient(30% 34% at 40% 60%,rgba(255,107,91,.32),transparent 66%),radial-gradient(32% 30% at 62% 42%,rgba(79,123,212,.28),transparent 64%);--smokeB:radial-gradient(44% 46% at 52% 46%,rgba(95,211,188,.22),transparent 68%),radial-gradient(38% 40% at 44% 58%,rgba(255,107,91,.20),transparent 66%);--cardglow:radial-gradient(circle,rgba(95,211,188,.90),transparent 62%);--contactglow:radial-gradient(circle at 60% 50%,rgba(255,107,91,.45),transparent 60%),radial-gradient(circle at 35% 55%,rgba(79,123,212,.6),transparent 62%)}
+.dg ::selection{background:var(--mint);color:#06211b}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+.serif{font-family:'Instrument Serif',Georgia,serif}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.btn{--btnh:50px;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:var(--btnh);box-sizing:border-box;padding:0 17px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;transition:transform .2s,box-shadow .2s}.btn-arrow{--h:var(--btnh);--pad:6px;padding:0 var(--pad) 0 30px;gap:16px;font-size:16px}.btn-chip{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;width:calc(var(--h) - 2*var(--pad));height:calc(var(--h) - 2*var(--pad));border-radius:999px;font-size:21px;line-height:1;transition:transform .25s}.btn-pri .btn-chip{background:var(--chipbg);color:var(--chiparrow)}
+/* the arrow glyph sits still inside the round chip; on hover it FLOWS left→right in a
+   continuous loop (enters from the left, exits to the right, repeats), fading at both edges
+   so it reads as one gliding arrow. Chip clips it (overflow:hidden). */
+.chip-arrow{display:inline-block;font-style:normal;line-height:1;will-change:transform,opacity}
+/* Each cycle STARTS and ENDS at center (opacity 1): the arrow sweeps left→center→right and
+   fades out, then invisibly resets to the left — a continuous left→right flow. Because every
+   iteration BOUNDARY is the center resting state, JS can stop the loop on the next
+   `animationiteration` after mouse-leave and it settles at center seamlessly (no snap-back).
+   The `.flow` class is state-driven (not :hover) so the hover-out can complete the cycle. */
+@keyframes chipArrowFlow{0%{transform:translateX(0);opacity:1}45%{transform:translateX(160%);opacity:0}55%{transform:translateX(-160%);opacity:0}100%{transform:translateX(0);opacity:1}}
+.chip-arrow.flow{animation:chipArrowFlow .9s linear infinite}
+.theme-glyph{position:relative;top:1px;display:inline-block;font-size:16px;line-height:1;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.btn-pri{background:var(--btn);color:var(--btnink);box-shadow:var(--btnshadow)}
+.btn-gho{position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 44%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.13));backdrop-filter:saturate(180%) brightness(1.06);-webkit-backdrop-filter:saturate(180%) brightness(1.06);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.9),inset 0 -2px 3px rgba(255,255,255,.16),inset 0 0 18px rgba(255,255,255,.07),var(--glassshadow)}
+.btn-gho::before{content:"";position:absolute;left:0;right:0;top:0;height:55%;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0));opacity:.6}
+.btn-gho:hover{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1) 44%,rgba(255,255,255,.05) 62%,rgba(255,255,255,.18));border-color:rgba(255,255,255,.42);box-shadow:inset 0 1.5px 1px rgba(255,255,255,1),inset 0 -2px 3px rgba(255,255,255,.2),inset 0 0 20px rgba(255,255,255,.1),var(--glassshadow-hi)}
+/* liquid-glass hover: shine light-sweep, right to left */
+.btn-gho::after,.glass::after{content:"";position:absolute;top:-15%;bottom:-15%;left:0;width:42%;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(260%) skewX(-16deg);opacity:0}
+.btn-gho:hover::after,.glass:hover::after{animation:shineSweep .8s cubic-bezier(.4,0,.2,1)}
+/* "air bubble in water" — only on the Get-in-touch button. The glassy pill ITSELF is the
+   water container (no inner box); small air bubbles rise + wobble up its RIGHT side, clipped
+   by the button's own rounded overflow. */
+.btn-aqua{position:relative}
+.aqua{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.aqua i{position:absolute;bottom:-8px;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.92),rgba(255,255,255,.18) 48%,rgba(255,255,255,0) 64%);border:1px solid rgba(255,255,255,.55);box-shadow:inset -1px -1px 2px rgba(255,255,255,.28);opacity:0;animation:bubbleRise 3.6s ease-in infinite}
+.aqua i:nth-child(1){width:9px;height:9px;right:12px;animation-delay:0s}
+.aqua i:nth-child(2){width:5px;height:5px;right:22px;animation-duration:3s;animation-delay:.9s}
+.aqua i:nth-child(3){width:6px;height:6px;right:7px;animation-duration:4.2s;animation-delay:1.9s}
+.aqua i:nth-child(4){width:4px;height:4px;right:16px;animation-duration:2.6s;animation-delay:2.7s}
+@keyframes bubbleRise{0%{transform:translate(0,0) scale(.5);opacity:0}14%{opacity:.95}55%{transform:translate(-5px,-28px) scale(1)}82%{opacity:.9}100%{transform:translate(4px,-54px) scale(1.06);opacity:0}}
+@keyframes shineSweep{0%{transform:translateX(260%) skewX(-16deg);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(-260%) skewX(-16deg);opacity:0}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:var(--navbg);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:11px 40px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Instrument Serif',serif;font-size:28px;font-weight:600;letter-spacing:-.01em}
+.logo b{color:var(--accent)}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted);font-weight:500}
+.nav-links a{position:relative;transition:color .3s,text-shadow .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--accent);text-shadow:var(--navglow)}
+.nav-links a.active::before{content:"\2726";position:absolute;left:-4px;top:-8px;font-size:9px;line-height:1;color:var(--accent);text-shadow:var(--navglow-star);animation:navStar 1.7s ease-in-out infinite}
+@keyframes navStar{0%,100%{opacity:.55;transform:scale(.82) rotate(0deg)}50%{opacity:1;transform:scale(1.1) rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.nav-links a.active::before{animation:none;opacity:.9}}
+.hero{position:relative;box-sizing:border-box;height:732px;padding:96px 0 100px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;z-index:1;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+.hero-in{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 40px}
+.name{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(54px,8.5vw,98px);line-height:.98;letter-spacing:-.015em;margin:14px 0 0;max-width:14ch}
+.role{font-family:'Instrument Sans',sans-serif;text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:15px;color:var(--accent);margin:0}
+.name-head{z-index:3;text-align:center;font-style:italic;font-weight:600;font-size:clamp(50px,6.6vw,88px);line-height:.98;letter-spacing:-.015em;color:var(--ink);margin:0;white-space:nowrap}
+
+/* ---- Variation A: central smoke + web-design quote ---- */
+.smoke{position:absolute;z-index:0;left:50%;top:47%;transform:translate(-50%,-50%);width:1040px;height:780px;pointer-events:none;border-radius:50%;filter:blur(44px);opacity:.95;background:var(--smokeA);animation:smoke1 56s linear infinite}
+.smoke2{width:760px;height:640px;filter:blur(58px);opacity:.72;background:var(--smokeB);animation:smoke2 72s linear infinite}
+/* Slow, continuous in-place rotation: the whole smoke turns on its centre so its off-centre
+   blobs swirl — same gradients/blur/size as before, just moving. The gentle scale+drift
+   "breathing" is folded into the SAME loop (50% keyframe). 0%==100% in everything but the
+   rotation angle, so the spin is seamless; `linear` keeps the turn speed steady (no pulsing).
+   smoke2 counter-rotates for a subtle parallax. (Reduced-motion still freezes both, below.) */
+@keyframes smoke1{0%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}50%{transform:translate(-48%,-53%) scale(1.1) rotate(180deg)}100%{transform:translate(-50%,-50%) scale(1) rotate(360deg)}}
+@keyframes smoke2{0%{transform:translate(-50%,-50%) scale(1.06) rotate(0deg)}50%{transform:translate(-52%,-49%) scale(.96) rotate(-180deg)}100%{transform:translate(-50%,-50%) scale(1.06) rotate(-360deg)}}
+.hero-copy{position:absolute;z-index:3;left:56px;top:370px;transform:translateY(-50%);max-width:620px;height:auto;display:block;text-align:left}
+.hero-copy .cta{justify-content:flex-start}
+.hola{font-family:'Baloo 2','Instrument Sans',sans-serif;font-weight:800;font-size:clamp(34px,3.6vw,52px);line-height:1;letter-spacing:-.01em;color:var(--accent);margin:0 0 18px;white-space:nowrap}
+.quote{font-family:'Instrument Serif',Georgia,serif;font-weight:500;font-size:clamp(40px,4.1vw,57px);line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin:0;text-wrap:balance}
+.quote em{font-style:italic;color:var(--accent)}
+.quote-by{margin-top:18px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero-copy .role{margin:36px 0 20px;font-size:18px}
+.hero-copy .btn{--btnh:58px;font-size:17px;padding:0 26px}
+.hero-copy .btn-arrow{font-size:18px;padding:0 var(--pad) 0 34px}
+
+.hero-fig{position:absolute;right:0;bottom:0;z-index:1;height:620px;display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none}
+.fig-disc{position:absolute;left:68%;top:30%;transform:translate(-50%,-50%);width:424px;height:424px;border-radius:50%;z-index:1;background:rgba(255,255,255,.05);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 2px 1px rgba(255,255,255,.16),0 20px 48px rgba(var(--shadowc),.24)}
+.fig-img{position:relative;z-index:2;display:block;width:clamp(350px,34vw,510px);height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 82%,transparent 99%);mask-image:linear-gradient(to bottom,transparent 0,#000 8%,#000 82%,transparent 99%);filter:drop-shadow(0 26px 44px rgba(0,0,0,.46))}
+@media (max-width:860px){.hero{height:auto}.meta-row{position:static;left:auto;right:auto;bottom:auto;justify-content:flex-start;margin:18px 0 0}.meta-row b{font-size:34px}.hero-copy{position:static;transform:none;max-width:none;margin-top:20px}.quote{font-size:34px}.hero-fig{position:relative;height:auto;justify-content:center;margin-top:10px}.fig-img{width:min(80vw,360px)}.fig-disc{width:320px;height:320px}.smoke{display:none}.annot{display:none}.hola{font-size:32px;white-space:normal;line-height:1.02}}
+
+.annot{position:absolute;top:92px;left:calc(50% + 250px);right:300px;height:96px;pointer-events:none;z-index:4}
+.annot-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.annot-line .dash{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 9;opacity:.92;vector-effect:non-scaling-stroke}
+.annot-head{position:absolute;left:-9px;top:56px;width:15px;height:12px;transform:translateY(-50%);overflow:visible}
+.annot-head path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.annot-dot{position:absolute;right:0;top:30px;width:10px;height:10px;border-radius:50%;background:#fff;opacity:.92;transform:translate(50%,-50%)}
+.annot-updot{position:absolute;left:-7px;top:40px;width:7px;height:7px;border-radius:50%;background:#fff;opacity:.92}
+.name-inner{display:inline-block;backface-visibility:hidden;will-change:transform,opacity,filter}.ltr{display:inline-block;white-space:pre}
+@keyframes nmRise{from{transform:translateY(60%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes nmDeblur{from{filter:blur(16px);opacity:0;transform:scale(1.3);letter-spacing:.32em}to{filter:blur(0);opacity:1;transform:scale(1);letter-spacing:0}}
+@keyframes nmRot{from{transform:perspective(600px) rotateX(-90deg);opacity:0}to{transform:perspective(600px) rotateX(0);opacity:1}}
+@keyframes nmSplit{from{clip-path:inset(-30% 50% -30% 50%);opacity:.2;transform:scaleX(.72)}to{clip-path:inset(-30% -15% -30% -15%);opacity:1;transform:scaleX(1)}}
+.anim-rise{animation:nmRise .72s cubic-bezier(.2,.8,.24,1) both}
+.anim-deblur{animation:nmDeblur .85s cubic-bezier(.2,.8,.24,1) both}
+.anim-rotate .ltr{transform-origin:50% 88%;animation:nmRot .5s cubic-bezier(.2,.8,.24,1) both;animation-delay:calc(var(--i)*.05s)}
+.anim-split{transform-origin:center center;animation:nmSplit .72s cubic-bezier(.2,.8,.24,1) both}
+@media (prefers-reduced-motion:reduce){.name-inner{animation:none!important}.smoke{animation:none}.theme-glyph{transition:none}.pill-track{transition:none}.btn-gho:hover::after,.glass:hover::after{animation:none}.chip-arrow.flow{animation:none}.modal.open .modal-card,.modal.closing .modal-card{animation:none}::view-transition-group(root),::view-transition-new(root){animation:none}.pcard,.pcard-shot{transition:none}.pcard:hover{transform:rotate(0) translateY(-6px)}.pcard:hover .pcard-shot{transform:none}.cap::after{animation:none;display:none}.peek-badge svg{animation:none}.greet-peek{transition:none}.mo *{animation:none!important}.ncard.leaving-up,.ncard.leaving-down,.ncard.entering-up,.ncard.entering-down,.ncard.struct-in,.ncard.struct-out{animation:none!important}.work-fan{transition:none}#work,#experience{transition:none}.aqua i{animation:none;opacity:.7;transform:translateY(-16px)}}
+
+/* ---- circular theme switch: View Transitions keep ALL content visible; a colour wave from centre repaints it into the new theme ---- */
+::view-transition-group(root){animation-duration:1.25s;animation-timing-function:cubic-bezier(.33,0,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:0}
+::view-transition-new(root){z-index:1;animation:vtReveal 1.25s cubic-bezier(.33,0,.2,1) both}
+@keyframes vtReveal{from{clip-path:circle(0 at var(--vtx,50%) var(--vty,42%))}to{clip-path:circle(var(--vtr,100vmax) at var(--vtx,50%) var(--vty,42%))}}
+
+/* ---- contact: glass pills + bottom-up mask reveal ---- */
+.reveal-row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
+.glass{position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 44%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.13));backdrop-filter:saturate(180%) brightness(1.06);-webkit-backdrop-filter:saturate(180%) brightness(1.06);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.9),inset 0 -2px 3px rgba(255,255,255,.16),inset 0 0 18px rgba(255,255,255,.07),var(--glassshadow);border-radius:999px}
+.glass::before{content:"";position:absolute;left:0;right:0;top:0;height:55%;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0));opacity:.55}
+.rev-pill{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;font-size:15px;font-family:inherit;cursor:pointer}
+.pill-ico{color:var(--accent);display:inline-flex;transition:transform .4s cubic-bezier(.2,.8,.24,1)}
+.pill-mask{position:relative;display:inline-block;height:20px;line-height:20px;overflow:hidden;box-sizing:content-box}
+/* Width animates only AFTER the first measured width is applied (row gets `ready`), so the
+   initial narrow-masked width never animates in on load. */
+.reveal-row.ready .pill-mask{transition:width .46s cubic-bezier(.2,.85,.25,1)}
+.pill-track{position:relative;display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.85,.25,1)}
+.pill-track>span{height:20px;display:block;white-space:nowrap}
+/* Value is absolutely stacked UNDER the placeholder so it never forces the masked width; the
+   mask width is driven explicitly (JS-measured) and grows to fit the value only on reveal. */
+.pill-ph{color:var(--muted);font-weight:500}.pill-val{color:var(--ink);font-weight:600;position:absolute;top:20px;left:0}
+.rev-pill.revealed .pill-track{transform:translateY(-20px)}.rev-pill.revealed .pill-ico{transform:scale(1.12)}
+.lead{font-size:20px;line-height:1.6;color:var(--muted);max-width:52ch;margin:26px 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.meta-row{position:absolute;left:56px;right:560px;bottom:46px;z-index:3;display:flex;justify-content:space-between;gap:24px;color:var(--muted);font-size:13px}
+.meta-row b{display:block;color:var(--ink);font-family:'Instrument Serif',serif;font-size:46px;font-weight:500;line-height:1;margin-bottom:4px}
+.sec{padding:84px 0;scroll-margin-top:96px}
+#work{padding-bottom:18px;position:relative}
+/* Hairline divider on the hero↔work seam: it sits on the TOP edge of #work, which is exactly
+   where a Work-navlink click halts the scroll (navJump targets workTop − 96, framing this edge
+   just under the nav). Full-bleed with soft end-fades so it reads as a floating seam, not an hr. */
+#work::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;z-index:4;pointer-events:none;background:linear-gradient(to right,transparent,rgba(255,255,255,.16) 15%,rgba(255,255,255,.16) 85%,transparent)}
+@media (max-width:860px){#work::before{display:none}}
+/* Experience masks DOWN (slides down + fades) BEFORE the notepad layout takes over, then
+   fades back up as the fan returns. JS toggles `.exp-out` (via state) while it's still
+   visible in the fan layout, so the 100vh note-layout jump never teleports it off un-animated. */
+#experience{padding-top:24px;transition:opacity .34s ease,transform .42s cubic-bezier(.4,0,.2,1)}
+#experience.exp-out{opacity:0;transform:translateY(56px)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
+.sec-title{font-family:'Instrument Serif',serif;font-size:40px;font-weight:500;letter-spacing:-.01em;margin:8px 0 0}
+.work-fan{display:flex;justify-content:space-between;align-items:flex-start;margin:0 -4px;padding:8px 0 0;flex-wrap:wrap;transition:opacity .4s ease,transform .4s ease}
+.pcard{position:relative;flex:0 0 258px;width:258px;height:432px;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:var(--cardshadow);text-decoration:none;color:inherit;transform-origin:bottom center;transition:transform .55s cubic-bezier(.2,.75,.2,1),box-shadow .55s,border-color .4s,filter .4s}
+.pcard:nth-child(1){transform:rotate(-5deg) translateY(14px)}
+.pcard:nth-child(2){transform:rotate(-2deg) translateY(4px)}
+.pcard:nth-child(3){transform:rotate(2deg) translateY(4px)}
+.pcard:nth-child(4){transform:rotate(5deg) translateY(14px)}
+.pcard:hover{transform:rotate(0) translateY(-10px) scale(1.04);z-index:6;box-shadow:var(--cardshadow-hi);border-color:var(--mint)}
+.work-fan:has(.pcard:hover) .pcard:not(:hover){filter:blur(2.5px)}
+.pcard-media{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:linear-gradient(135deg,var(--brand),var(--teal));display:flex;align-items:flex-end;padding:14px}
+.pcard-media::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:var(--cardglow);top:-46px;right:-34px;pointer-events:none}
+.pcard-kicker{position:relative;z-index:3;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+/* concentric: preview window inset 12px inside the 22px fan card → radius 22−12 = 10px */
+.pcard-shot{position:absolute;left:12px;right:12px;top:16px;bottom:-1px;z-index:2;border-radius:10px 10px 0 0;border:1px solid rgba(255,255,255,.18);border-bottom:none;overflow:hidden;box-shadow:var(--cardshadow);background:linear-gradient(#ECE1CB,#ECE1CB) 0 0/100% 22px no-repeat,#F7F1E6;transition:transform .55s cubic-bezier(.2,.75,.2,1)}
+.pcard-shot::after{content:"";position:absolute;top:8px;left:11px;width:34px;height:6px;z-index:5;background:radial-gradient(circle 3px at 3px 3px,rgba(0,0,0,.24) 98%,transparent) 0 0/12px 6px repeat-x}
+.pcard-shot img{width:100%;height:100%;object-fit:cover;object-position:top;position:relative;z-index:2}
+.pcard:hover .pcard-shot{transform:translateY(-4px)}
+/* per-project animated preview motifs (placeholders until real app recordings) */
+/* even content padding inside the window: 24px browser bar + 12px, and 12px on the other
+   three sides — matches the window's own 12px inset so the padding reads even throughout */
+.mo{position:absolute;left:12px;right:12px;top:36px;bottom:12px;z-index:2;display:grid;place-items:center;overflow:hidden}
+.mo-orbit .core{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#d6e4ff,#3f6fe0 68%);box-shadow:0 0 22px rgba(90,150,255,.65)}
+.mo-orbit .ring{position:absolute;width:96px;height:96px;animation:spin 6s linear infinite}
+.mo-orbit .ring i{position:absolute;width:9px;height:9px;border-radius:50%;background:#5f8ae8;box-shadow:0 0 8px rgba(95,138,232,.55)}
+.mo-orbit .ring i:nth-child(1){top:-4px;left:44px}
+.mo-orbit .ring i:nth-child(2){bottom:2px;left:4px}
+.mo-orbit .ring i:nth-child(3){bottom:2px;right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mo-gallery .frames{display:flex;gap:16px;align-items:center;animation:galSlide 7s linear infinite}
+.mo-gallery .fr{flex:0 0 auto;width:74px;height:90px;border-radius:5px;background:#fffdf7;border:3px solid #d9ceb6;box-shadow:0 6px 14px rgba(var(--shadowc),.18);position:relative}
+.mo-gallery .fr::after{content:"";position:absolute;inset:7px;border-radius:2px}
+.mo-gallery .fr:nth-child(3n+1)::after{background:linear-gradient(135deg,#FF6B5B,#F5B69E)}
+.mo-gallery .fr:nth-child(3n+2)::after{background:linear-gradient(135deg,#5FD3BC,#4FB3D4)}
+.mo-gallery .fr:nth-child(3n+3)::after{background:linear-gradient(135deg,#D1E34A,#8bbf3a)}
+@keyframes galSlide{0%{transform:translateX(0)}100%{transform:translateX(-270px)}}
+.mo-swatch .grid{display:grid;grid-template-columns:repeat(2,56px);grid-auto-rows:56px;gap:14px}
+.mo-swatch .sw{border-radius:13px;box-shadow:0 6px 14px rgba(var(--shadowc),.18);animation:swFloat 3.8s ease-in-out infinite}
+.mo-swatch .sw:nth-child(1){background:linear-gradient(135deg,#2f5d50,#48806e)}
+.mo-swatch .sw:nth-child(2){background:linear-gradient(135deg,#c17a56,#dca079);animation-delay:.5s}
+.mo-swatch .sw:nth-child(3){background:linear-gradient(135deg,#caa22a,#e6c75c);animation-delay:1s}
+.mo-swatch .sw:nth-child(4){background:linear-gradient(135deg,#6B4E8E,#9f7cc4);animation-delay:1.5s}
+@keyframes swFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.05)}}
+.mo-org svg{width:152px;height:142px;overflow:visible}
+.mo-org .lnk{fill:none;stroke:rgba(20,64,96,.32);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:4 6;animation:orgFlow 1.3s linear infinite}
+.mo-org .nd{fill:#2f7fc0}
+.mo-org .nd.top{fill:#1f6f9e}
+.mo-org .n1,.mo-org .n2,.mo-org .n3{transform-box:fill-box;transform-origin:center;animation:orgNode 2.1s ease-in-out infinite}
+.mo-org .n2{animation-delay:.3s}.mo-org .n3{animation-delay:.6s}
+.mo-org .pulse{fill:none;stroke:#5FD3BC;stroke-width:2.6;animation:orgPulse 2.4s ease-out infinite}
+@keyframes orgFlow{to{stroke-dashoffset:-20}}
+@keyframes orgNode{0%,100%{transform:scale(1);fill:#2f7fc0}50%{transform:scale(1.16);fill:#49a0d8}}
+@keyframes orgPulse{0%{opacity:.7;r:13}70%{opacity:0;r:27}100%{opacity:0;r:27}}
+.pcard-info{padding:16px 17px 20px}
+.pcard-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pcard h3{font-family:'Instrument Serif',serif;font-size:20px;font-weight:500;margin:0;letter-spacing:-.01em;line-height:1.1}
+.pcard-live{font-size:12.5px;font-weight:600;color:var(--accent);margin-left:auto;white-space:nowrap}
+.pcard p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 13px;min-height:76px}
+.pcard-stack{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:500;color:var(--mint);background:rgba(255,255,255,.07);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);padding:4px 9px;border-radius:999px}
+/* ===== Selected Work: structure toggle (fan ⇄ notepad carousel) ===== */
+.sec-head{position:relative}
+.struct-btn{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);padding:0 14px;gap:8px;font-size:14px;white-space:nowrap}
+.struct-ico{display:inline-block;font-size:14px;line-height:1}
+.work{position:relative}
+.work.is-fan{min-height:470px}
+.work.is-note{perspective:1500px}
+#work:has(.is-note){min-height:100vh;padding:92px 0 0;box-sizing:border-box;overflow:hidden}
+#work:has(.is-note) .wrap{display:flex;flex-direction:column;min-height:calc(100vh - 92px)}
+#work:has(.is-note) .sec-head{margin-bottom:0;flex:0 0 auto}
+#work:has(.is-note) .work.is-note{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.work.is-note .work-fan{position:absolute;inset:0;opacity:0;transform:scale(.97);pointer-events:none}
+.work.is-fan .ncard{opacity:0;pointer-events:none;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) scale(.6)}
+.ncard{box-sizing:border-box;width:100%;max-width:980px;margin:0 auto;min-height:372px;display:none;grid-template-columns:1fr 150px;gap:30px;align-items:stretch;border-radius:26px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:var(--cardshadow);text-decoration:none;color:inherit;padding:36px;transform-origin:center center;will-change:transform,opacity;--ncsx:.265;--ncsy:1.16;--nctx:-18px;--ncty:-31px}
+.work.is-note .ncard{display:grid;opacity:1;position:relative;pointer-events:auto}
+.work-cue{display:none}
+.work.is-note .work-cue{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:40px;font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);opacity:.72;pointer-events:none;transition:opacity .22s ease}
+/* While a card is mid-swap (translateY ±54% ≈ 200px of travel) the cue would be
+   run over, so fade it out for the duration of any card animation (swap or morph). */
+.work.is-note .work-cue.swapping{opacity:0}
+.work-cue .cue-ico{color:var(--accent);font-weight:700;animation:cueBob 1.6s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.work-cue .cue-ico{animation:none}}
+.ncard-left{display:flex;flex-direction:column;min-width:0}
+.ncard-name{font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.01em;line-height:1.04;margin:0}
+.ncard-tech{margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.ncard-desc{color:var(--muted);font-size:16px;line-height:1.66;margin:15px 0 22px;max-width:52ch}
+.ncard-win{position:relative;flex:1 1 auto;min-height:170px;border-radius:22px;overflow:hidden;padding:14px;margin-top:auto;background:var(--panel2)}
+/* concentric + EVEN inset: cream window inset an even 12px on all four sides inside the
+   22px panel → radius 22−12 = 10px on every corner (floats with an even teal frame). */
+.nshot{position:absolute;inset:12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);overflow:hidden;box-shadow:var(--cardshadow);background:linear-gradient(#ECE1CB,#ECE1CB) 0 0/100% 24px no-repeat,#F7F1E6}
+.nshot::after{content:"";position:absolute;top:9px;left:13px;width:34px;height:6px;z-index:5;background:radial-gradient(circle 3px at 3px 3px,rgba(0,0,0,.24) 98%,transparent) 0 0/12px 6px repeat-x}
+.ncard .nmo{display:none;position:absolute;inset:0}
+.ncard[data-card="0"] .nmo:nth-child(1),.ncard[data-card="1"] .nmo:nth-child(2),.ncard[data-card="2"] .nmo:nth-child(3),.ncard[data-card="3"] .nmo:nth-child(4){display:block}
+.ncard-right{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;flex:0 0 auto}
+.ncard-num{font-family:'Instrument Serif',serif;font-size:clamp(34px,4vw,46px);font-weight:500;color:var(--accent);line-height:.9;display:block}
+.ncard-count{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:6px}
+.ncard-cta{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--btnink);background:var(--btn);padding:11px 18px;border-radius:999px;box-shadow:var(--btnshadow)}
+@keyframes ncLeaveUp{to{transform:translateY(-54%) rotateX(72deg) scale(.9);opacity:0}}
+@keyframes ncEnterUp{from{transform:translateY(54%) rotateX(-44deg) scale(.94);opacity:0}to{transform:none;opacity:1}}
+@keyframes ncLeaveDown{to{transform:translateY(54%) rotateX(-72deg) scale(.9);opacity:0}}
+@keyframes ncEnterDown{from{transform:translateY(-54%) rotateX(44deg) scale(.94);opacity:0}to{transform:none;opacity:1}}
+/* ---- structure-morph keyframes (fan ⇄ notepad) ---- */
+@keyframes pcStraight{to{transform:rotate(0deg) translateY(0)}}
+/* the first card is CONSUMED by the expansion: it wipes away left→right (clip-path) — the
+   same direction the panel grows — and fully vanishes BEFORE the panel finishes expanding,
+   so its vertical border never lingers over the growing horizontal panel (no two borders). */
+@keyframes pcLeadFade{0%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 100%);opacity:0}}
+@keyframes pcExitRight{20%{transform:rotate(0deg)}100%{transform:rotate(0deg) translateX(170px);opacity:0}}
+/* shell expand: a BLANK panel grows from the first card's measured box out to full size.
+   The notepad CONTENT stays clipped (hidden) throughout this grow (see the flow* wipes),
+   so during the expand you see only the first card's content on the left + the blank panel
+   extending right — never the notepad's content competing with the card's. */
+@keyframes ncGrow{from{transform:translate(var(--nctx,-18px),var(--ncty,-31px)) scale(var(--ncsx,.265),var(--ncsy,1.16));border-radius:18px}to{transform:none;border-radius:26px}}
+@keyframes ncShrink{to{transform:translate(var(--nctx,-18px),var(--ncty,-31px)) scale(var(--ncsx,.265),var(--ncsy,1.16));opacity:0;border-radius:18px}}
+@keyframes pcFlyIn{from{opacity:0;transform:translateX(calc(var(--fd,0) * 150px)) translateY(46px) rotate(0deg) scale(.9)}}
+/* content WIPES in from one side after the panel is full-size. Each uses `clip-path`
+   (a reveal, NOT an opacity fade) + a small slide. With `both`, the backwards-fill holds
+   each element fully CLIPPED (invisible) all through the shell grow — so the notepad's
+   content never shows during the expand (no two-content overlap) — then wipes open. */
+@keyframes flowName{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes flowTech{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes flowDesc{from{clip-path:inset(0 100% 0 0);transform:translateX(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes flowRight{from{clip-path:inset(0 0 0 100%);transform:translateX(20px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes winExpand{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes expHeadRise{from{opacity:0;transform:translateY(52px);clip-path:inset(100% 0 0 0)}55%{opacity:1}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+@keyframes expRise{from{opacity:0;transform:translateY(60px);clip-path:inset(60% 0 0 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+#experience.exp-rise .sec-head{animation:expHeadRise .6s cubic-bezier(.19,.86,.28,1) both;will-change:transform,opacity,clip-path}
+@media (prefers-reduced-motion:reduce){#experience.exp-rise .sec-head{animation:none}}
+.scroll-hint{position:fixed;left:50%;bottom:28px;z-index:60;transform:translateX(-50%) translateY(14px);background:rgba(8,20,18,.72);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);color:#fff;border:1px solid rgba(255,255,255,.16);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.01em;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 10px 30px rgba(var(--shadowc),.3);transition:opacity .28s ease,transform .28s cubic-bezier(.2,.8,.3,1)}
+.scroll-hint.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.scroll-hint .sh-ico{display:inline-block;margin-right:6px;color:var(--accent);font-weight:700}
+@media (prefers-reduced-motion:reduce){.scroll-hint{transition:opacity .2s}}
+.ncard.leaving-up{animation:ncLeaveUp .32s cubic-bezier(.5,0,.75,.35) forwards}
+.ncard.entering-up{animation:ncEnterUp .42s cubic-bezier(.2,.7,.3,1) both}
+.ncard.leaving-down{animation:ncLeaveDown .32s cubic-bezier(.5,0,.75,.35) forwards}
+.ncard.entering-down{animation:ncEnterDown .42s cubic-bezier(.2,.7,.3,1) both}
+/* ===== Structure morph: fan ⇄ notepad (staged, position-aware) ===== */
+/* fan→note: keep the fan visible & centered while it animates out. transition:none so
+   that when the morph class is dropped at the end the fan hides INSTANTLY — otherwise
+   its base `transition:opacity .4s` slow-fades it and the cards flash back over the
+   notepad for ~0.4s after the animation (the reported glitch). */
+.work.is-note .work-fan{transition:none}
+.work.is-note.morph-in .work-fan{opacity:1;z-index:4;align-items:center;transform:none}
+/* Strict sequence: (1) the first card straightens, (2) the others straighten + slide
+   right and disappear one by one, (3) a BLANK panel grows from the first card's box to
+   full size (content still hidden), (4) the first card fades as the notepad content WIPES
+   in from the left — so only one content is ever on screen. Delays keep the phases apart. */
+.work.is-note.morph-in .pcard:nth-child(1){animation:pcStraight .25s cubic-bezier(.2,.8,.2,1) forwards,pcLeadFade .4s cubic-bezier(.4,0,.5,1) .82s forwards}
+.work.is-note.morph-in .pcard:nth-child(n+2){animation:pcExitRight .42s cubic-bezier(.4,0,.5,1) both}
+.work.is-note.morph-in .pcard:nth-child(2){animation-delay:.28s}
+.work.is-note.morph-in .pcard:nth-child(3){animation-delay:.40s}
+.work.is-note.morph-in .pcard:nth-child(4){animation-delay:.52s}
+/* (3) blank panel grows OUT from the first card's box to full size — ENDS at 1.42s.
+   Content is clipped the whole time, so it does NOT scale/expand with the panel. */
+.work.is-note.morph-in .ncard{transform-origin:0 0;animation:ncGrow .60s cubic-bezier(.2,.8,.24,1) .82s both}
+/* (4) ONLY AFTER the panel is full-size (delays ≥1.46s > grow-end 1.42s) does the content
+   WIPE in from one side at natural size (clip-path reveal, no fade, no scaling): the window
+   + text wipe left→right, the big count wipes in from the right. It flows in, never grows. */
+.work.is-note.morph-in .ncard-win{transform-origin:center top;animation:winExpand .46s cubic-bezier(.2,.8,.24,1) 1.46s both}
+.work.is-note.morph-in .ncard-name{animation:flowName .46s cubic-bezier(.2,.8,.24,1) 1.52s both}
+.work.is-note.morph-in .ncard-right{animation:flowRight .46s cubic-bezier(.2,.8,.24,1) 1.54s both}
+.work.is-note.morph-in .ncard-tech{animation:flowTech .46s cubic-bezier(.2,.8,.24,1) 1.58s both}
+.work.is-note.morph-in .ncard-desc{animation:flowDesc .46s cubic-bezier(.2,.8,.24,1) 1.64s both}
+/* note→fan phase 1: content slides back from horizontal to its stacked positions
+   (translate only, no fade), THEN the card collapses */
+.work.is-note.morph-out .ncard{transform-origin:0 0;animation:ncShrink .38s cubic-bezier(.5,0,.6,.4) .34s forwards}
+.work.is-note.morph-out .ncard-name{animation:flowName .3s ease reverse forwards}
+.work.is-note.morph-out .ncard-tech{animation:flowTech .3s ease .04s reverse forwards}
+.work.is-note.morph-out .ncard-desc{animation:flowDesc .3s ease .08s reverse forwards}
+.work.is-note.morph-out .ncard-right{animation:flowRight .34s ease reverse forwards}
+.work.is-note.morph-out .ncard-win{transform-origin:center top;animation:winExpand .32s ease reverse forwards}
+/* note→fan phase 2: cards fly in from their respective sides; the card you were on
+   leads (delay 0), the rest follow by distance (--fd = side, --fdl = delay, set inline) */
+.work.is-fan.morph-fly .pcard{animation:pcFlyIn .54s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--fdl,0ms)}
+@media (prefers-reduced-motion:reduce){.work.morph .pcard,.work.morph .ncard,.work.morph .ncard *{animation:none!important}}
+.about{background:var(--panel2);border:1px solid var(--line);border-radius:34px;padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;--notch:32px;-webkit-mask:radial-gradient(circle var(--notch) at 30px 30px,transparent 0 calc(var(--notch) - 1px),#000 var(--notch));mask:radial-gradient(circle var(--notch) at 30px 30px,transparent 0 calc(var(--notch) - 1px),#000 var(--notch))}
+.about-wrap{position:relative}
+.about-badge{position:absolute;top:3px;left:3px;width:54px;height:54px;border-radius:50%;background:var(--accent);display:grid;place-items:center;z-index:3;box-shadow:0 8px 20px rgba(var(--shadowc),.35)}
+.about-badge svg{display:block;width:36px;height:36px}
+.about-badge .as-mark{fill:var(--btnink)}
+@media (max-width:860px){.about{-webkit-mask:none;mask:none}.about-badge{top:14px;left:14px;width:46px;height:46px}}
+.about p{font-size:18px;line-height:1.72;color:#C4D8CE;margin:16px 0 0}
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cap{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 46%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.09));backdrop-filter:saturate(150%) brightness(1.04);-webkit-backdrop-filter:saturate(150%) brightness(1.04);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px;box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 0 16px rgba(255,255,255,.05),var(--glassshadow)}
+.cap::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0))}
+/* Light sheen sweep (moved here from the project-card preview windows): a soft diagonal
+   highlight glides across each skill badge on a loop, staggered per badge so they shimmer in
+   sequence rather than all at once. `.cap` already has overflow:hidden to clip the band. */
+.cap::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);transform:translateX(-120%);animation:capSheen 5s ease-in-out infinite}
+.cap:nth-child(2)::after{animation-delay:.8s}
+.cap:nth-child(3)::after{animation-delay:1.6s}
+.cap:nth-child(4)::after{animation-delay:2.4s}
+.cap:nth-child(5)::after{animation-delay:3.2s}
+.cap:nth-child(6)::after{animation-delay:4s}
+@keyframes capSheen{0%,30%{transform:translateX(-120%)}70%,100%{transform:translateX(120%)}}
+.cap b{font-family:'Instrument Serif',serif;font-size:17px;font-weight:600;display:block}
+.cap small{color:var(--muted);font-size:13px}
+/* Neumorphic / soft-UI Experience card: background = the PAGE background (same as the app), a
+   light highlight TOP-LEFT + a dark shadow BOTTOM-RIGHT so it reads as extruded "out of the
+   screen". No border (a border would break the moulded-from-the-page illusion). Hover deepens
+   the extrusion. Shadow dark tint uses the theme's --shadowc. Static — no hover animation. */
+.exp{background:var(--bg);border:none;border-radius:30px;padding:38px 40px;box-shadow:-12px -12px 28px rgba(255,255,255,.07),13px 15px 32px rgba(var(--shadowc),.56)}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.exp-role{font-family:'Instrument Serif',serif;font-size:28px;font-weight:600;margin:0;letter-spacing:-.01em}
+.exp-co{color:var(--accent);font-weight:600;font-size:16px;margin-top:6px}
+.exp-co span{color:var(--muted);font-weight:500}
+.exp-when{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;white-space:nowrap;padding-top:7px}
+.exp-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:15px}
+.exp-list li{position:relative;padding-left:26px;color:var(--muted);font-size:16px;line-height:1.7}
+.exp-list li::before{content:"";position:absolute;left:3px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exp-list li b{color:var(--ink);font-weight:600}
+.exp-stack{margin-top:26px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);line-height:2}
+.exp-sum{margin:24px 0 0;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:16px;line-height:1.7}
+.exp-sum b{color:var(--ink);font-weight:600}
+.modal{position:fixed;inset:0;z-index:200;display:none;overflow-y:auto}
+.modal.open,.modal.closing{display:flex;align-items:flex-start;justify-content:center;padding:8vh 20px 48px}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+@keyframes modalFadeOut{from{opacity:1}to{opacity:0}}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
+.modal.open .modal-backdrop{animation:modalFade .42s ease both}
+.modal.closing .modal-backdrop{animation:modalFadeOut .5s ease both}
+.modal-card{position:relative;z-index:2;width:100%;max-width:480px;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);border-radius:24px;padding:28px 30px 30px;box-shadow:var(--cardshadow-hi)}
+/* macOS "genie" — the card flows OUT of the launching button on open and sucks BACK into it
+   on close. JS sets transform-origin to the button's point (relative to the card) just before
+   paint, so the scale-to-a-point happens at the button. `both` holds the 0% state (no flash). */
+.modal.open .modal-card{transform-origin:center;animation:modalGenie .62s cubic-bezier(.2,.9,.28,1) both}
+.modal.closing .modal-card{transform-origin:center;animation:modalGenieOut .56s cubic-bezier(.5,0,.75,.4) both}
+@keyframes modalGenie{from{transform:scale(.04);opacity:0}30%{opacity:1}to{transform:scale(1);opacity:1}}
+@keyframes modalGenieOut{from{transform:scale(1);opacity:1}72%{opacity:1}to{transform:scale(.04);opacity:0}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.modal-head h3{font-family:'Instrument Serif',serif;font-size:26px;font-weight:500;margin:0}
+.modal-x{cursor:pointer;flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);font-size:22px;line-height:1;border:1px solid var(--line);background:transparent;padding:0;font-family:inherit;transition:color .2s,border-color .2s,background .2s}
+.modal-x:hover{color:var(--ink);border-color:var(--muted);background:rgba(255,255,255,.1)}
+.modal-sub{color:var(--muted);font-size:15.5px;line-height:1.6;margin:8px 0 0}
+.cform{display:grid;gap:12px;margin-top:20px}
+.field{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px 16px;color:var(--ink);font-family:inherit;font-size:16px;transition:border-color .2s,background .2s}
+.field::placeholder{color:var(--muted)}
+.field:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.08)}
+textarea.field{resize:vertical;min-height:120px}
+.cform .btn{margin-top:6px}
+/* Send success, staged: (1) the label collapses while a STRAIGHT horizontal line grows in
+   its place; (2) that line BENDS into a checkmark (the SVG path's `d` morphs straight→check,
+   same M/L/L structure) and the button tints success-green; (3) JS then genies the modal shut. */
+.send-btn{position:relative;overflow:hidden;transition:background .35s ease,color .35s ease}
+.send-label{display:inline-flex;align-items:center;transition:opacity .2s ease,transform .3s cubic-bezier(.4,0,.2,1)}
+.send-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scaleX(0);opacity:0;display:inline-flex;transition:opacity .2s ease,transform .32s cubic-bezier(.2,.8,.24,1)}
+.send-icon path{d:path("M2 12.5 L12 12.5 L22 12.5");transition:d .42s cubic-bezier(.65,0,.35,1)}
+/* (1) text → line */
+.send-btn.line .send-label,.send-btn.check .send-label{opacity:0;transform:scaleX(.25)}
+.send-btn.line .send-icon,.send-btn.check .send-icon{opacity:1;transform:translate(-50%,-50%) scaleX(1)}
+/* (2) line → check + success tint */
+.send-btn.check{background:var(--mint);color:#06211b}
+.send-btn.check .send-icon path{d:path("M2 12.5 L9.5 19.5 L22 4.5")}
+@media (prefers-reduced-motion:reduce){.send-btn,.send-label,.send-icon,.send-icon path{transition:none}}
+/* Post-send greeting: a vertical track of lines rises one at a time (mask-rise) inside the
+   "Leave a message" button; the button width (inline, measured) transitions to fit each line. */
+.greet-btn{overflow:hidden;position:relative;z-index:1}
+/* Phone-badge that PEEKS up from behind the button's top-right on hover (like a little
+   notification rising from behind it). At rest it's translated fully down, buried behind the
+   opaque button (z-index:1 masks it — so no fade needed, it's a true masked rise); on hover it
+   rises to poke above the top edge and the phone rings (wiggles); on un-hover it sinks back. */
+.greet-wrap{position:relative;display:inline-flex;vertical-align:top}
+.greet-peek{position:absolute;right:16px;bottom:100%;z-index:0;pointer-events:none;transform:translateY(115%);transition:transform .5s cubic-bezier(.2,.85,.25,1)}
+.greet-wrap:hover .greet-peek{transform:translateY(0)}
+/* No badge circle now — the bare smartphone peeks on a transparent background. Black body,
+   cream screen, theme-tint message lines at the TOP of the screen, black Apple-style notch. */
+.peek-badge{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.peek-badge svg{display:block;animation:peekRing 1.1s ease-in-out infinite;transform-origin:50% 50%}
+.pp-body,.pp-notch{fill:#0c0c0e}
+.pp-screen{fill:#F6EFE1}
+.pp-line{stroke:var(--accent);stroke-width:1.5;stroke-linecap:round}
+.pp-home{fill:none;stroke:var(--accent);stroke-width:1.4}
+@keyframes peekRing{0%,58%,100%{transform:rotate(0)}8%{transform:rotate(-15deg)}18%{transform:rotate(13deg)}28%{transform:rotate(-10deg)}38%{transform:rotate(7deg)}48%{transform:rotate(-3deg)}}
+.greet-mask{display:block;position:relative;overflow:hidden;height:22px;width:100%}
+.greet-track{display:block;transition:transform .52s cubic-bezier(.2,.85,.25,1)}
+.greet-track.snap{transition:none}
+.greet-track>span{display:block;height:22px;line-height:22px;text-align:center;white-space:nowrap}
+.chip[href]:hover{color:var(--ink);border-color:var(--muted)}
+.contact{text-align:center;padding:96px 0;position:relative;overflow:hidden;scroll-margin-top:96px}
+.contact .glow{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:620px;height:360px;z-index:0;filter:blur(22px);opacity:.46;background:var(--contactglow)}
+.contact-in{position:relative;z-index:2}
+/* Underwater-plant line art rooted at the bottom-left & bottom-right edges of the whole page.
+   The .contact-zone wraps the Contact section AND the footer, so the plants' bottom:0 roots at
+   the footer's bottom edge (the very bottom of the app) and they rise UP through the footer into
+   the contact area. Left leans right; the right side is the SAME frond mirrored via scaleX(-1)
+   so it leans left. Cream-white strokes only. They sway like seaweed in water while the zone is
+   hovered. pointer-events:none + z-index 1 (below .contact-in & .foot, both z2) so they decorate
+   the edges and never block the buttons/links. The two sides are phase-offset so they don't sway
+   in lockstep. non-scaling-stroke keeps the stroke a constant px width at any scale. */
+.contact-zone{position:relative;overflow:hidden}
+.sea{position:absolute;bottom:0;z-index:1;width:220px;height:440px;pointer-events:none}
+.sea svg{display:block;width:100%;height:100%;overflow:visible}
+.sea-l{left:1px}
+.sea-r{right:1px;transform:scaleX(-1)}
+.frond{transform-box:fill-box;transform-origin:bottom left;animation:plantIdle 6.5s ease-in-out infinite}
+.sea-r .frond{animation-delay:-1.1s}
+.frond path{fill:none;stroke:#F6EFE1;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.55;vector-effect:non-scaling-stroke}
+/* Always a gentle, slow drift (plantIdle, small amplitude); on hover it speeds up & swings
+   wider (plantSway) — like the current being stirred. */
+.contact-zone:hover .frond{animation:plantSway 3s ease-in-out infinite}
+@keyframes plantIdle{0%{transform:rotate(0)}26%{transform:rotate(.9deg)}58%{transform:rotate(-.7deg)}100%{transform:rotate(0)}}
+@keyframes plantSway{0%{transform:rotate(0)}22%{transform:rotate(2.6deg)}48%{transform:rotate(-1.8deg)}74%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.frond,.contact-zone:hover .frond{animation:none}}
+@media (max-width:860px){.sea{display:none}}
+.contact .h2{font-family:'Instrument Serif',serif;font-size:58px;font-weight:500;letter-spacing:-.02em;margin:14px 0 10px}
+.contact .h2 em{font-style:italic;color:var(--accent)}
+.contact p{color:var(--muted);font-size:18px;max-width:46ch;margin:0 auto 32px}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.chip{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);border-radius:999px;padding:10px 18px}
+.foot{position:relative;z-index:2;border-top:1px solid var(--line);padding:30px 0;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;flex-wrap:wrap;gap:14px}
+.soc{display:flex;gap:20px}
+.soc a:hover{color:var(--mint)}
+@media (max-width:860px){.h1{font-size:50px}.nav-links{display:none}.work-fan{gap:18px;margin:0;justify-content:center}.pcard{transform:none!important;filter:none!important;flex-basis:280px}.work-fan:has(.pcard:hover) .pcard:not(:hover){filter:none}.about{grid-template-columns:1fr;padding:34px}.sec-head{flex-direction:column;align-items:flex-start}.struct-btn{position:static;transform:none;margin-top:4px;align-self:center}.work.is-note{perspective:none}#work:has(.is-note){padding-top:72px}.ncard{grid-template-columns:1fr;gap:16px;padding:22px;min-height:auto}.ncard-right{flex-direction:row;align-items:center;justify-content:space-between;margin-top:8px}.wrap,.hero-in,.nav-in{padding-left:24px;padding-right:24px}}
+
+/* ---- React-build additions (not in the artifact): real-form states ---- */
+.cform-err{margin:0;color:#ffb4a8;font-size:14px;line-height:1.5}
+.send-btn:disabled{cursor:default}
+
+/* About badge: on hover the AS monogram swings 30° each way and settles — a single "vibration" per hover. */
+.about-badge svg{transform-origin:50% 50%}
+.about-badge:hover svg{animation:asShake .7s cubic-bezier(.36,.07,.19,.97) 1}
+@keyframes asShake{0%{transform:rotate(0)}18%{transform:rotate(-30deg)}40%{transform:rotate(30deg)}58%{transform:rotate(-20deg)}76%{transform:rotate(12deg)}90%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.about-badge:hover svg{animation:none}}
