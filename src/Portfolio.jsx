@@ -94,8 +94,9 @@ export default class Portfolio extends React.Component {
     this.onNav = (e) => {
       const a = (e && (e.currentTarget || (e.target && e.target.closest && e.target.closest('a')))) || null;
       const href = a && a.getAttribute ? a.getAttribute('href') : '';
-      if (!href || href.charAt(0) !== '#') return;
-      const id = href.slice(1); if (!document.getElementById(id)) return;
+      const dn = a && a.getAttribute ? a.getAttribute('data-nav') : '';
+      if (!dn && (!href || href.charAt(0) !== '#')) return;
+      const id = dn || href.slice(1); if (!document.getElementById(id)) return;
       if (e.preventDefault) e.preventDefault();
       if (e.stopPropagation) e.stopPropagation();
       this.navJump(id);

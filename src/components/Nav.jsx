@@ -4,7 +4,7 @@ export default function Nav({ v }) {
   return (
     <nav className="nav">
       <div className="nav-in">
-        <a href="#top" className="logo" aria-label="Back to top" onClick={v.onNav}>Arpit<b>.</b></a>
+        <a href="/" data-nav="top" className="brand-mark" aria-label="Arpit Shukla — home" onClick={v.onNav}>Arpit<b>.</b></a>
         <div className="nav-links">
           <a href="#work" className={v.aWork} onClick={v.onNav}>Work</a>
           <a href="#experience" className={v.aExp} onClick={v.onNav}>Experience</a>

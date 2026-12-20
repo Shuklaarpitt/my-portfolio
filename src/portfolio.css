@@ -59,8 +59,8 @@ background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sa
 @keyframes shineSweep{0%{transform:translateX(260%) skewX(-16deg);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(-260%) skewX(-16deg);opacity:0}}
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:var(--navbg);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1120px;margin:0 auto;padding:11px 40px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Instrument Serif',serif;font-size:28px;font-weight:600;letter-spacing:-.01em}
-.logo b{color:var(--accent)}
+.brand-mark{font-family:'Instrument Serif',serif;font-size:28px;font-weight:600;letter-spacing:-.01em}
+.brand-mark b{color:var(--accent)}
 .nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted);font-weight:500}
 .nav-links a{position:relative;transition:color .3s,text-shadow .3s}
 .nav-links a:hover{color:var(--ink)}
